@@ -29,7 +29,7 @@ $lp_email           = alessandrofeoristorante_field( 'lp_footer_email', 'info@fe
 			<a href="mailto:<?php echo esc_attr( $lp_email ); ?>" class="hover:text-gold transition-colors"><?php echo esc_html( $lp_email ); ?></a>
 		</p>
 
-		<p class="opacity-75 mt-1"><?php alessandrofeoristorante_the_field( 'lp_footer_orari', 'Chiusi per ferie' ); ?></p>
+		<p class="opacity-75 mt-1"><?php alessandrofeoristorante_the_field( 'lp_footer_orari', 'Aperti tutte le sere a cena dal 18 dicembre al 6 gennaio<br>Aperti anche a pranzo il 25, 26, 27, 28 dicembre e l\'1, 3, 4 gennaio' ); ?></p>
 
 		<p class="text-xs opacity-50 tracking-wide mt-6">
 			&copy; <?php echo esc_html( date( 'Y' ) ); ?> Alessandro Feo

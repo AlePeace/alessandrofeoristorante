@@ -145,7 +145,7 @@ function alessandrofeoristorante_register_prenota_ads_fields() {
 				alessandrofeoristorante_acf( 'lp_footer_telefono_testo', 'Telefono — testo visibile', 'text', '+39 328 8937 083' ),
 				alessandrofeoristorante_acf( 'lp_footer_telefono_href', 'Telefono — numero per il link tel: (senza spazi)', 'text', '+393288937083', $copy_once ),
 				alessandrofeoristorante_acf( 'lp_footer_email', 'Email', 'text', 'info@feoristorante.it', $copy_once ),
-				alessandrofeoristorante_acf( 'lp_footer_orari', 'Orari', 'textarea', 'Chiusi per ferie', array( 'rows' => 7, 'new_lines' => '' ) ),
+				alessandrofeoristorante_acf( 'lp_footer_orari', 'Orari', 'textarea', 'Aperti tutte le sere a cena dal 18 dicembre al 6 gennaio<br>Aperti anche a pranzo il 25, 26, 27, 28 dicembre e l\'1, 3, 4 gennaio', array( 'rows' => 7, 'new_lines' => '' ) ),
 				alessandrofeoristorante_acf( 'lp_footer_privacy_label', 'Link — etichetta Privacy Policy', 'text', 'Privacy Policy' ),
 				alessandrofeoristorante_acf( 'lp_footer_cookie_label', 'Link — etichetta Cookie policy', 'text', 'Cookie policy' ),
 			),

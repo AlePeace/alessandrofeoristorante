@@ -103,7 +103,13 @@ $logo_id        = attachment_url_to_postid($logo_image_url);
 			<!-- Colonna destra: orari + social -->
 			<div class="text-sm font-typewriter tracking-wide text-center md:text-right">
 				<p class="font-bold uppercase tracking-widest mb-2">Orari</p>
-				<p>Chiusi per ferie</p>
+				<?php if (apply_filters('wpml_current_language', 'it') === 'en') : ?>
+					<p>Open every evening for dinner<br>from 18 December to 6 January<br>
+						Also open for lunch on<br>25, 26, 27, 28 December and 1, 3, 4 January</p>
+				<?php else : ?>
+					<p>Aperti tutte le sere a cena<br>dal 18 dicembre al 6 gennaio<br>
+						Aperti anche a pranzo<br>25, 26, 27, 28 dicembre e 1, 3, 4 gennaio</p>
+				<?php endif; ?>
 
 				<!-- Social icons -->
 				<div class="flex gap-4 mt-5 justify-center md:justify-end">

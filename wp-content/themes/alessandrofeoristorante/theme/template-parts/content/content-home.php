@@ -632,11 +632,14 @@ $text_right = $acf('hero_text_right')
 		</div>
 
 		<?php
-		// Tutte le tab aprono la Carta di Navigazione in un popup (vedi #menu-pdf-modal).
-		// L'href resta come fallback: senza JS il PDF si apre in una nuova scheda.
-		$menu_pdf_url   = get_template_directory_uri() . '/pdf/Carta_Navigazione.pdf';
-		$menu_tab_attrs = function () use ($menu_pdf_url) {
-			return 'href="' . esc_url($menu_pdf_url) . '" target="_blank" data-menu-pdf="' . esc_url($menu_pdf_url) . '"';
+		// Le tab 1-3 aprono il menù invernale nella lingua corrente (IT di default, EN per le altre lingue WPML),
+		// la tab 4 la carta vini. Tutte in popup (vedi #menu-pdf-modal); l'href resta come fallback senza JS.
+		$current_lang  = apply_filters('wpml_current_language', null);
+		$menu_pdf_url  = get_template_directory_uri() . (($current_lang && 'it' !== $current_lang) ? '/pdf/Menu_Winter_EN.pdf' : '/pdf/Menu_Inverno_IT.pdf');
+		$wine_pdf_url  = get_site_url() . '/wp-content/uploads/2026/06/04-CARTA-VINI.pdf';
+		$menu_tab_attrs = function ($url = null) use ($menu_pdf_url) {
+			$url = $url ? $url : $menu_pdf_url;
+			return 'href="' . esc_url($url) . '" target="_blank" data-menu-pdf="' . esc_url($url) . '"';
 		};
 
 		$le_tre_rotte_id      = attachment_url_to_postid(get_site_url() . '/wp-content/uploads/2026/03/le_tre_rotte.jpg');
@@ -753,7 +756,7 @@ $text_right = $acf('hero_text_right')
 		</a>
 
 		<!-- TAB 4: CARTA VINI ───────────── -->
-		<a <?php echo $menu_tab_attrs(); ?> class="menu-tab block group relative cursor-pointer select-none transition-all duration-500 ease-in-out hover:bg-blue">
+		<a <?php echo $menu_tab_attrs($wine_pdf_url); ?> class="menu-tab block group relative cursor-pointer select-none transition-all duration-500 ease-in-out hover:bg-blue">
 
 			<div class="relative z-10 px-6 lg:px-14 py-10 lg:py-16">
 				<!-- Desktop -->
